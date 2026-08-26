@@ -1,0 +1,18 @@
+# Netlify deployment configuration for DataFix
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# The Netlify Functions endpoint (/.netlify/functions/*) is handled
+# automatically. This redirect makes the single-page app resolve any
+# other path back to index.html so client-side navigation and refreshes
+# don't 404. It is listed AFTER the functions path so it never shadows it.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

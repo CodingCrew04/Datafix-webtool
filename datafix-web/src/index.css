@@ -1,0 +1,639 @@
+/* ==========================================================================
+   DataFix — ledger/khata theme
+   Ported from the original styles.py CUSTOM_CSS. Same palette, same fonts,
+   same signature "ink-stamp" motif — re-targeted at plain semantic classes
+   instead of Streamlit's data-testid selectors.
+   ========================================================================== */
+
+:root {
+  --bg-main: #14171c;
+  --bg-panel: #1d2129;
+  --bg-card: rgba(228, 163, 61, 0.02);
+  --accent-gold: #e4a33d;
+  --accent-teal: #3e8e88;
+  --accent-rust: #c1502e;
+  --text-primary: #f3efe6;
+  --text-muted: #a9a79e;
+  --border-soft: rgba(228, 163, 61, 0.18);
+  --grid-color: rgba(169, 167, 158, 0.15);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-main);
+  color: var(--text-primary);
+  font-family: "Inter", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(228, 163, 61, 0.35);
+  color: var(--text-primary);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-main);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(228, 163, 61, 0.35);
+  border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(228, 163, 61, 0.55);
+}
+
+a {
+  color: var(--accent-gold);
+}
+
+.app-shell {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 1.5rem 4rem;
+  position: relative;
+}
+
+.top-thread {
+  height: 3px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--accent-rust), var(--accent-gold), var(--accent-teal));
+}
+
+/* ---------- Headings ---------- */
+h1, h2, h3 {
+  font-family: "Fraunces", serif;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+h1 {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+h2, h3 {
+  color: var(--accent-gold);
+  font-weight: 600;
+}
+
+/* ---------- Header ---------- */
+.app-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 2rem;
+}
+
+.app-header-title {
+  font-family: "Fraunces", serif;
+  font-weight: 600;
+  font-size: 2.3rem;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.app-header-subtitle {
+  font-family: "Fraunces", serif;
+  font-weight: 500;
+  font-size: 1.35rem;
+  color: var(--accent-gold);
+  margin-top: 0.2rem;
+  margin-bottom: 0.9rem;
+}
+
+.app-lede {
+  color: var(--text-muted);
+  max-width: 60ch;
+  line-height: 1.6;
+  font-size: 1.02rem;
+}
+
+.app-lede strong {
+  color: var(--text-primary);
+}
+
+.ai-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: linear-gradient(135deg, rgba(228, 163, 61, 0.18), rgba(193, 80, 46, 0.18));
+  border: 1px solid rgba(228, 163, 61, 0.4);
+  color: var(--accent-gold);
+  font-weight: 600;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  padding: 0.28rem 0.75rem;
+  border-radius: 999px;
+  text-transform: uppercase;
+}
+
+.privacy-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  background: rgba(62, 142, 136, 0.08);
+  border: 1px solid rgba(62, 142, 136, 0.28);
+  border-radius: 6px;
+  padding: 0.7rem 1rem;
+  margin: 0.9rem 0 0.3rem;
+  line-height: 1.5;
+}
+
+/* ---------- Section cards ---------- */
+.card {
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  background: var(--bg-card);
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.18);
+  padding: 1.4rem 1.5rem;
+  margin-bottom: 1.3rem;
+  animation: df-fade-in 0.35s ease-out;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.card:hover {
+  border-color: rgba(228, 163, 61, 0.4);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.28);
+}
+
+@keyframes df-fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card { animation: none; }
+}
+
+.step-header {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+}
+
+.step-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  min-width: 2rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-gold), var(--accent-rust));
+  color: var(--bg-main);
+  font-family: "IBM Plex Mono", monospace;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.step-title {
+  font-family: "Fraunces", serif;
+  font-weight: 600;
+  font-size: 1.3rem;
+  color: var(--text-primary);
+}
+
+hr, .divider {
+  border: none;
+  border-top: 1px dashed rgba(169, 167, 158, 0.3);
+  margin: 1.8rem 0;
+}
+
+/* ---------- Ledger stamp ---------- */
+.ledger-stamp {
+  display: inline-block;
+  border: 3px solid var(--accent-rust);
+  color: var(--accent-rust);
+  font-family: "IBM Plex Mono", monospace;
+  font-weight: 600;
+  font-size: 1.05rem;
+  letter-spacing: 0.12em;
+  padding: 0.45rem 1.1rem;
+  border-radius: 4px;
+  transform: rotate(-4deg);
+  opacity: 0.92;
+  margin: 0.4rem 0 1rem;
+  text-transform: uppercase;
+}
+
+/* ---------- File uploader ---------- */
+.uploader {
+  border: 1.5px dashed rgba(228, 163, 61, 0.35);
+  border-radius: 10px;
+  background: rgba(228, 163, 61, 0.025);
+  padding: 2.2rem 1.5rem;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.uploader:hover, .uploader.dragging {
+  border-color: var(--accent-gold);
+  background-color: rgba(228, 163, 61, 0.06);
+}
+
+.uploader input {
+  display: none;
+}
+
+.uploader-icon {
+  font-size: 2.2rem;
+  margin-bottom: 0.5rem;
+  opacity: 0.9;
+}
+
+.uploader-title {
+  font-family: "Fraunces", serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.3rem;
+}
+
+.uploader-desc {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.sample-link {
+  background: none;
+  border: none;
+  color: var(--accent-gold);
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  font-size: inherit;
+  padding: 0;
+  font-family: inherit;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  font-family: "Inter", sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-radius: 6px;
+  padding: 0.65rem 1.4rem;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+  letter-spacing: 0.01em;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background-color: var(--accent-rust);
+  color: var(--text-primary);
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(193, 80, 46, 0.35);
+}
+
+.btn-outline {
+  background: rgba(228, 163, 61, 0.05);
+  border: 1px solid rgba(228, 163, 61, 0.35);
+  color: var(--text-primary);
+}
+
+.btn-outline:hover:not(:disabled) {
+  border-color: var(--accent-gold);
+  background: rgba(228, 163, 61, 0.12);
+  color: var(--accent-gold);
+}
+
+.btn-row {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+/* ---------- Metrics ---------- */
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.9rem;
+}
+
+.metric {
+  background: rgba(228, 163, 61, 0.05);
+  border: 1px solid rgba(228, 163, 61, 0.15);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 0.75rem;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.metric:hover {
+  border-color: rgba(228, 163, 61, 0.35);
+  background: rgba(228, 163, 61, 0.08);
+}
+
+.metric-label {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.3rem;
+}
+
+.metric-value {
+  font-family: "IBM Plex Mono", monospace;
+  color: var(--accent-gold);
+  font-weight: 600;
+  font-size: 1.5rem;
+}
+
+.metric-value.small {
+  font-size: 1.2rem;
+}
+
+/* ---------- Tables ---------- */
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+}
+
+table.data-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+table.data-table th {
+  background: rgba(228, 163, 61, 0.08);
+  color: var(--accent-gold);
+  text-align: left;
+  padding: 0.55rem 0.8rem;
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  position: sticky;
+  top: 0;
+}
+
+table.data-table td {
+  padding: 0.5rem 0.8rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
+}
+
+table.data-table tr:nth-child(even) td {
+  background: rgba(255, 255, 255, 0.012);
+}
+
+.table-caption {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  margin-top: 0.5rem;
+}
+
+/* ---------- Before/after tabs ---------- */
+.tab-row {
+  display: flex;
+  gap: 0.4rem;
+  margin-bottom: 0.9rem;
+}
+
+.tab-btn {
+  background: transparent;
+  border: 1px solid var(--border-soft);
+  color: var(--text-muted);
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: "Inter", sans-serif;
+  font-weight: 600;
+  font-size: 0.85rem;
+  transition: all 0.15s ease;
+}
+
+.tab-btn.active {
+  background: var(--accent-gold);
+  border-color: var(--accent-gold);
+  color: var(--bg-main);
+}
+
+/* ---------- Alerts ---------- */
+.alert {
+  border-radius: 8px;
+  border: 1px solid;
+  padding: 0.8rem 1rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+.alert-info {
+  color: var(--accent-gold);
+  background: rgba(228, 163, 61, 0.08);
+  border-color: rgba(228, 163, 61, 0.3);
+}
+
+.alert-warning {
+  color: #d98c4a;
+  background: rgba(217, 140, 74, 0.08);
+  border-color: rgba(217, 140, 74, 0.3);
+}
+
+.alert-error {
+  color: var(--accent-rust);
+  background: rgba(193, 80, 46, 0.08);
+  border-color: rgba(193, 80, 46, 0.3);
+}
+
+.alert-success {
+  color: var(--accent-teal);
+  background: rgba(62, 142, 136, 0.08);
+  border-color: rgba(62, 142, 136, 0.3);
+}
+
+/* ---------- Issue list ---------- */
+.issue-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.issue-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.015);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.issue-icon {
+  font-size: 1.1rem;
+  line-height: 1.3;
+}
+
+.issue-text strong {
+  color: var(--text-primary);
+}
+
+.issue-text span {
+  color: var(--text-muted);
+  display: block;
+  font-size: 0.85rem;
+  margin-top: 0.1rem;
+}
+
+.no-issues {
+  color: var(--accent-teal);
+  font-weight: 600;
+}
+
+/* ---------- Simple bar charts (no chart library) ---------- */
+.bar-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 110px 1fr 90px;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.85rem;
+}
+
+.bar-row .bar-label {
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+  height: 10px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--accent-rust), var(--accent-gold));
+  transition: width 0.5s ease;
+}
+
+.bar-value {
+  font-family: "IBM Plex Mono", monospace;
+  color: var(--text-primary);
+  text-align: right;
+  font-size: 0.82rem;
+}
+
+.chart-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.3rem;
+}
+
+@media (max-width: 720px) {
+  .chart-grid { grid-template-columns: 1fr; }
+  .bar-row { grid-template-columns: 80px 1fr 70px; }
+}
+
+/* ---------- Settings ---------- */
+.settings-toggle {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.85rem;
+  padding: 0;
+  text-decoration: underline;
+  font-family: inherit;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* ---------- Footer ---------- */
+.app-footer {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  padding: 1.5rem 0 0.5rem;
+}
+
+.app-footer .dot {
+  opacity: 0.4;
+}
+
+.app-footer a {
+  text-decoration: none;
+}
+
+.app-footer a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Empty state ---------- */
+.empty-state {
+  text-align: center;
+  padding: 2.4rem 2rem;
+  color: var(--text-muted);
+}
+
+.spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(228, 163, 61, 0.25);
+  border-top-color: var(--accent-gold);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  vertical-align: -3px;
+  margin-right: 0.5rem;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 2px;
+}
